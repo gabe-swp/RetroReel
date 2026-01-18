@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /mnt/c/Users/gabri/Documents/Valis\\\\ Systems\\\\ Projects/gametok/gametok_V2 && npm run type-check:*)",
+      "Bash(cd:*)",
+      "Bash(npm run type-check:*)",
+      "Bash(printf:*)",
+      "Bash(npm run cli:*)",
+      "Bash(npx ts-node:*)",
+      "Bash(npm run lint)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(git init:*)",
+      "Bash(git config:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  }
+}
