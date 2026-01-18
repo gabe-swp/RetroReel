@@ -1,0 +1,59 @@
+# TAS-to-SaveState Configuration
+# Example: Sonic the Hedgehog (Genesis)
+
+game:
+  name: "Sonic the Hedgehog"
+  system: genesis
+  rom: "Sonic The Hedgehog (USA, Europe).md"
+  tas: "sonic1-any-percent.bk2"
+  fps: 59.922743  # NTSC Genesis framerate
+
+targets:
+  # Zone starts
+  - name: "green_hill_1"
+    timestamp: "0:10"
+    description: "Green Hill Zone Act 1 start"
+
+  - name: "green_hill_2"
+    timestamp: "0:35"
+    description: "Green Hill Zone Act 2"
+
+  - name: "green_hill_3"
+    timestamp: "1:00"
+    description: "Green Hill Zone Act 3 - first boss"
+
+  # Marble Zone
+  - name: "marble_zone_1"
+    timestamp: "1:30"
+    description: "Marble Zone Act 1 - lava section"
+
+  - name: "marble_zone_boss"
+    timestamp: "3:00"
+    description: "Marble Zone boss fight"
+
+  # Spring Yard
+  - name: "spring_yard_1"
+    timestamp: "3:30"
+    description: "Spring Yard Zone - pinball action"
+
+  # Labyrinth Zone (underwater!)
+  - name: "labyrinth_zone_1"
+    timestamp: "5:00"
+    description: "Labyrinth Zone - underwater tension"
+
+  # Star Light Zone
+  - name: "star_light_1"
+    timestamp: "6:30"
+    description: "Star Light Zone - fast section"
+
+  # Scrap Brain
+  - name: "scrap_brain_1"
+    timestamp: "8:00"
+    description: "Scrap Brain Zone Act 1"
+
+  # Final boss
+  - name: "final_boss"
+    timestamp: "10:00"
+    description: "Final Zone - Dr. Robotnik"
+
+output_dir: "output"

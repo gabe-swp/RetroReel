@@ -1,0 +1,35 @@
+# GameTok Local Docker Compose
+# For testing locally before deploying to a VPS
+#
+# Usage:
+#   docker compose -f docker-compose.local.yml up --build
+#
+# Access at: http://localhost:3001
+
+version: '3.8'
+
+services:
+  gametok:
+    build: .
+    container_name: gametok-local
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      # Set your password here or via .env file
+      - GAMETOK_PASSWORD=${GAMETOK_PASSWORD:-test-password}
+      # Session secret for cookie signing
+      - SESSION_SECRET=${SESSION_SECRET:-local-dev-secret-change-in-prod}
+    ports:
+      # Expose directly for local testing (no Caddy needed)
+      - "3001:3001"
+    volumes:
+      # Persist data locally
+      - ./local-data:/app/data
+    # Health check
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001/api/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 5s
+      retries: 3

@@ -1,0 +1,51 @@
+# GameTok Docker Compose Configuration
+# Deploys GameTok with Caddy for automatic HTTPS
+
+version: '3.8'
+
+services:
+  # GameTok Server
+  gametok:
+    build: .
+    container_name: gametok
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      # IMPORTANT: Set a secure password!
+      - GAMETOK_PASSWORD=${GAMETOK_PASSWORD:-change-this-password}
+    volumes:
+      # Persist game data (ROMs, save states, metadata)
+      - gametok-data:/app/data
+    networks:
+      - gametok-network
+    # Not exposed directly - Caddy handles external access
+
+  # Caddy Reverse Proxy (automatic HTTPS)
+  caddy:
+    image: caddy:2-alpine
+    container_name: gametok-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - gametok-network
+    depends_on:
+      - gametok
+
+volumes:
+  gametok-data:
+    name: gametok-data
+  caddy-data:
+    name: caddy-data
+  caddy-config:
+    name: caddy-config
+
+networks:
+  gametok-network:
+    name: gametok-network

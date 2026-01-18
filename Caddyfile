@@ -1,0 +1,34 @@
+# GameTok Caddyfile
+# Automatic HTTPS with Let's Encrypt
+#
+# IMPORTANT: Replace 'gametok.yourdomain.com' with your actual domain
+# Make sure your domain's DNS points to your server's IP
+
+gametok.yourdomain.com {
+    # Reverse proxy to GameTok server
+    reverse_proxy gametok:3001
+
+    # Required headers for SharedArrayBuffer (EmulatorJS threading)
+    header {
+        Cross-Origin-Opener-Policy "same-origin"
+        Cross-Origin-Embedder-Policy "require-corp"
+        # Security headers
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+
+    # Enable compression
+    encode gzip zstd
+
+    # Logging
+    log {
+        output file /var/log/caddy/gametok.log
+        format json
+    }
+}
+
+# Optional: Redirect www to non-www
+www.gametok.yourdomain.com {
+    redir https://gametok.yourdomain.com{uri} permanent
+}

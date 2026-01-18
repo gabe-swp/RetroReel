@@ -1,0 +1,55 @@
+# TAS-to-SaveState Configuration
+# Example: Super Mario World (SNES)
+
+game:
+  name: "Super Mario World"
+  system: snes
+  rom: "Super Mario World (USA).sfc"
+  tas: "smw-any-percent.bk2"
+  fps: 60.0988  # NTSC SNES framerate
+  # core: snes9x_libretro  # Uses default if not specified
+
+# Target frames/timestamps to capture
+# Watch the TAS video and note interesting moments!
+# Convert timestamps using: frame = seconds * 60.0988
+
+targets:
+  # Early game moments
+  - name: "yoshis_island_2"
+    timestamp: "0:45"
+    description: "Start of Yoshi's Island 2"
+
+  - name: "yellow_switch_palace"
+    timestamp: "1:30"
+    description: "Yellow Switch Palace entrance"
+
+  # Mid-game action
+  - name: "donut_plains_1"
+    timestamp: "2:15"
+    description: "Donut Plains 1 - cape flight section"
+
+  - name: "donut_ghost_house"
+    timestamp: "3:00"
+    description: "Ghost House - spooky atmosphere"
+
+  # Boss fights
+  - name: "iggy_boss"
+    timestamp: "4:30"
+    description: "Iggy's Castle boss fight"
+
+  - name: "morton_boss"
+    timestamp: "6:00"
+    description: "Morton's Castle boss fight"
+
+  # Special moments
+  - name: "star_road_entrance"
+    timestamp: "8:00"
+    description: "Star Road secret entrance"
+
+  # Using exact frame number (from TAS file analysis)
+  - name: "special_world"
+    frame: 36000
+    description: "Special World - Gnarly level"
+
+# Output settings
+output_dir: "output"

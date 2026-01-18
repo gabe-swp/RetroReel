@@ -1,0 +1,57 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Game content (ROMs and save states) - DO NOT COMMIT
+server/data/roms/*
+server/data/save-states/*
+!server/data/roms/.gitkeep
+!server/data/save-states/.gitkeep
+
+# Metadata files generated at runtime
+server/data/roms.json
+server/data/save-states.json
+server/data/clips.json
+server/data/playlists.json
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.iml
+.VSCodeCounter
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# OS files
+*.exe
+*.dll
+
+# Temporary files
+tmp/
+temp/

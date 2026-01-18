@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Tool data (user provides these)
+cores/*.dll
+cores/*.so
+cores/*.dylib
+roms/*
+tas/*
+output/*
+
+# Keep directory structure
+!cores/.gitkeep
+!roms/.gitkeep
+!tas/.gitkeep
+!output/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

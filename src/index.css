@@ -1,0 +1,342 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Prevent text selection during gameplay */
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Component styles */
+@layer components {
+  /* Game canvas container */
+  .game-canvas-container {
+    @apply relative w-full h-full bg-black overflow-hidden;
+    /* Explicit z-index to ensure proper stacking with overlay and buttons */
+    z-index: 0;
+  }
+
+  /* Ensure base game container clips overflow */
+  #game-container {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ensure dynamically created emulator containers are positioned correctly */
+  #game-container > div[id^="game-container-"] {
+    position: absolute !important;
+    inset: 0;
+    background-color: #000;
+  }
+
+  /* Overlay backdrop */
+  .overlay-backdrop {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40;
+    pointer-events: none;
+  }
+
+  /* Timer ring */
+  .timer-ring {
+    @apply relative w-16 h-16;
+  }
+
+  .timer-ring svg {
+    @apply w-full h-full -rotate-90;
+  }
+
+  .timer-ring circle {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .timer-ring .bg-circle {
+    @apply stroke-white/20;
+  }
+
+  .timer-ring .progress-circle {
+    @apply stroke-gt-accent;
+    transition: stroke-dashoffset 0.1s linear;
+  }
+
+  /* Control button */
+  .control-btn {
+    @apply flex items-center justify-center w-12 h-12 rounded-full
+           bg-white/10 backdrop-blur-sm border border-white/20
+           hover:bg-white/20 active:scale-95
+           transition-all duration-150 ease-out;
+  }
+
+  .control-btn-lg {
+    @apply w-16 h-16;
+  }
+
+  /* Clip info card */
+  .clip-info-card {
+    @apply bg-gt-surface/90 backdrop-blur-md rounded-xl p-4
+           border border-white/10 shadow-lg;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-1 bg-white/20 rounded-full overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply h-full bg-gt-accent rounded-full;
+    transition: width 0.1s linear;
+  }
+
+  /* System badge */
+  .system-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium uppercase tracking-wider;
+  }
+
+  .system-badge.nes {
+    @apply bg-red-500/20 text-red-400;
+  }
+
+  .system-badge.snes {
+    @apply bg-purple-500/20 text-purple-400;
+  }
+
+  .system-badge.genesis {
+    @apply bg-blue-500/20 text-blue-400;
+  }
+
+  .system-badge.gba {
+    @apply bg-indigo-500/20 text-indigo-400;
+  }
+
+  .system-badge.psx {
+    @apply bg-gray-500/20 text-gray-400;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    @apply w-8 h-8 border-2 border-white/20 border-t-gt-accent rounded-full;
+    animation: spin 0.8s linear infinite;
+  }
+
+  .spinner-small {
+    @apply w-4 h-4 border-2 border-white/20 border-t-white rounded-full;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Mobile controls overlay */
+  .mobile-controls {
+    @apply fixed z-30;
+    pointer-events: none;
+  }
+
+  .mobile-controls.landscape {
+    @apply inset-0;
+  }
+
+  .mobile-controls.portrait {
+    @apply bottom-0 left-0 right-0;
+    height: 45%;
+  }
+
+  /* Mobile action buttons for home screen */
+  .mobile-action-btn {
+    @apply flex flex-col items-center justify-center py-3 px-2 text-center text-xs;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 640px) {
+    .mobile-action-btn {
+      @apply flex-row py-2 px-4 text-sm;
+    }
+  }
+
+  /* Quick action buttons for mobile */
+  .quick-action-btn {
+    @apply flex items-center justify-center rounded-full
+           bg-gt-surface/80 backdrop-blur-sm border border-white/20
+           text-white transition-all duration-150;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .quick-action-btn:active {
+    @apply scale-95;
+  }
+
+  .quick-action-btn:disabled {
+    @apply opacity-40 cursor-not-allowed;
+  }
+
+  .quick-action-btn:disabled:active {
+    transform: none;
+  }
+
+  .quick-action-btn.landscape {
+    @apply w-10 h-10 opacity-70;
+  }
+
+  .quick-action-btn.landscape:hover {
+    @apply opacity-100;
+  }
+
+  .quick-action-btn.portrait {
+    @apply w-12 h-12;
+  }
+
+  .quick-action-btn.active {
+    @apply bg-green-500/30 border-green-400/50;
+  }
+
+  /* Auto-save indicator */
+  .auto-save-indicator {
+    @apply fixed top-2 left-2 px-2 py-1 text-xs rounded z-40
+           bg-green-500/20 text-green-400 font-medium;
+    pointer-events: none;
+  }
+
+  .auto-save-indicator.saving {
+    animation: pulse-glow 0.5s ease-out;
+  }
+
+  @keyframes pulse-glow {
+    0% {
+      @apply bg-green-500/40;
+    }
+    100% {
+      @apply bg-green-500/20;
+    }
+  }
+}
+
+/* Utility styles */
+@layer utilities {
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-gt-primary to-gt-secondary;
+  }
+}
+
+/* EmulatorJS overrides - hide default UI elements we don't need */
+#game-container .ejs_menu_bar,
+#game-container .ejs_settings_parent,
+#game-container .ejs_cheat_parent {
+  display: none !important;
+}
+
+/* Ensure our overlay stays above EmulatorJS elements */
+.fixed.inset-0 > .absolute.inset-0 {
+  z-index: 50;
+}
+
+/* Hide any EmulatorJS overlays that appear outside our container */
+body > [class*="ejs_"]:not(#game-container):not([id^="game-container-"]) {
+  z-index: 1 !important;
+}
+
+/* Ensure emulator canvas fills container */
+#game-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+
+/* Mobile and touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch devices - ensure buttons are large enough */
+  .control-btn {
+    @apply w-14 h-14;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Disable hover effects on touch devices */
+  .control-btn:hover {
+    @apply bg-white/10;
+  }
+
+  .control-btn:active {
+    @apply bg-white/30;
+  }
+
+  /* Prevent accidental text selection during gameplay */
+  #game-container,
+  .mobile-controls,
+  .overlay-backdrop {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Portrait mode on mobile - game takes top 55% */
+@media (orientation: portrait) and (max-width: 768px) {
+  .game-canvas-container.mobile-portrait {
+    height: 55% !important;
+  }
+
+  /* Compact overlay in portrait */
+  .overlay-backdrop {
+    @apply from-black/60 via-transparent to-black/30;
+  }
+}
+
+/* Landscape mode on small screens - more compact UI */
+@media (orientation: landscape) and (max-height: 500px) {
+  .overlay-backdrop {
+    @apply from-black/50 via-transparent to-black/25;
+  }
+
+  .control-btn {
+    @apply w-10 h-10;
+  }
+
+  /* Smaller timer in compact landscape */
+  .timer-ring {
+    @apply w-12 h-12;
+  }
+}
+
+/* Ensure EmulatorJS virtual gamepad doesn't conflict with our controls */
+#game-container .ejs_virtualGamepad {
+  z-index: 15 !important;
+}
+
+/* Make sure our quick actions stay above EmulatorJS gamepad */
+.quick-actions {
+  z-index: 25 !important;
+}

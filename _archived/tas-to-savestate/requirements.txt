@@ -1,0 +1,17 @@
+# TAS-to-SaveState Tool Dependencies
+# Converts BizHawk TAS files to EmulatorJS-compatible save states
+
+# libretro Python bindings for core execution
+libretro-py>=0.1.0
+
+# YAML configuration
+pyyaml>=6.0
+
+# CLI interface
+click>=8.0
+
+# Progress bars for long operations
+tqdm>=4.0
+
+# Type hints (Python 3.11+ has these built-in but useful for dev)
+typing-extensions>=4.0
